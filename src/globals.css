@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-heading: var(--font-sans);
+  --font-sans: 'Geist Variable', sans-serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #eaf2ff; /* azul bem claro */
+  --foreground: var(--color-indigo-900); /* indigo-900 */
+  --card: #ffffff;
+  --card-foreground: var(--color-indigo-900);
+  --popover: var(--color-indigo-100); /* indigo-100 */
+  --popover-foreground: var(--color-indigo-900);
+  --primary: var(--color-indigo-500); /* indigo-500 */
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-indigo-400); /* indigo-400 */
+  --secondary-foreground: #ffffff;
+  --muted: var(--color-indigo-200); /* indigo-200 */
+  --muted-foreground: var(--color-indigo-900);
+  --accent: var(--color-indigo-600); /* indigo-600 */
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: var(--color-indigo-200);
+  --input: #f8fafc;
+  --ring: var(--color-indigo-300); /* indigo-300 */
+  --chart-1: #6366f1;
+  --chart-2: #4f46e5;
+  --chart-3: #4338ca;
+  --chart-4: #3730a3;
+  --chart-5: #312e81;
+  --sidebar: var(--color-indigo-50);
+  --sidebar-foreground: var(--color-indigo-900);
+  --sidebar-primary: var(--color-indigo-500);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--color-indigo-400);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: var(--color-indigo-200);
+  --sidebar-ring: var(--color-indigo-300);
+  --table-row-hover: var(--color-indigo-100);
+  --border-primary: var(--color-indigo-500);
+
+  /* App semantic tokens */
+  --color-bg-primary: #eaf2ff;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #dbe8ff;
+
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #64748b;
+
+  --color-border-primary: #93a8d8;
+  --color-border-secondary: #c7d2fe;
+
+  --color-button-bg: #4f46e5;
+  --color-button-bg-hover: #4338ca;
+  --color-button-text: #ffffff;
+
+  --color-input-bg: #f8fafc;
+  --color-input-border: #c7d2fe;
+  --color-input-text: #1e293b;
+  --color-input-placeholder: #64748b;
+
+  --color-table-header-bg: #dbe8ff;
+  --color-table-row-bg: #ffffff;
+  --color-table-row-hover-bg: #e5edff;
+  --color-table-text: #1f2a44;
+  --color-table-border: #c7d2fe;
+
+  --color-select-bg: #f8fafc;
+  --color-select-border: #c7d2fe;
+  --color-select-text: #1e293b;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e8eef9;
+  --card: #111a2e;
+  --card-foreground: #e8eef9;
+  --popover: #111a2e;
+  --popover-foreground: #d5e0f3;
+  --primary: #f08a24;
+  --primary-foreground: #1a1208;
+  --secondary: #ff9b3d;
+  --secondary-foreground: #1a1208;
+  --muted: #1a2742;
+  --muted-foreground: #9fb0cc;
+  --accent: #f08a24;
+  --accent-foreground: #1a1208;
+  --destructive: #f87171;
+  --border: #2a3a5f;
+  --input: #111a2e;
+  --ring: #f08a24;
+  --chart-1: #ffb86b;
+  --chart-2: #f08a24;
+  --chart-3: #2f4a7a;
+  --chart-4: #1e2f50;
+  --chart-5: #16233d;
+  --sidebar: #0f1729;
+  --sidebar-foreground: #d5e0f3;
+  --sidebar-primary: #f08a24;
+  --sidebar-primary-foreground: #1a1208;
+  --sidebar-accent: #1a2742;
+  --sidebar-accent-foreground: #d5e0f3;
+  --sidebar-border: #2a3a5f;
+  --sidebar-ring: #f08a24;
+
+  --table-row-hover: #1a2742;
+  --border-primary: #c96c14;
+
+  /* App semantic tokens */
+  --color-bg-primary: #0b1220;
+  --color-bg-secondary: #111a2e;
+  --color-bg-tertiary: #18233d;
+
+  --color-text-primary: #e8eef9;
+  --color-text-secondary: #9fb0cc;
+  --color-text-tertiary: #7f92b3;
+
+  --color-border-primary: #2a3a5f;
+  --color-border-secondary: #1e2a45;
+
+  --color-button-bg: #f08a24;
+  --color-button-bg-hover: #ff9b3d;
+  --color-button-text: #1a1208;
+
+  --color-input-bg: #111a2e;
+  --color-input-border: #2a3a5f;
+  --color-input-text: #e8eef9;
+  --color-input-placeholder: #9fb0cc;
+
+  --color-table-header-bg: #111a2e;
+  --color-table-row-bg: #0f1729;
+  --color-table-row-hover-bg: #1a2742;
+  --color-table-text: #dfe8f7;
+  --color-table-border: #2a3a5f;
+
+  --color-select-bg: #111a2e;
+  --color-select-border: #2a3a5f;
+  --color-select-text: #e8eef9;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
