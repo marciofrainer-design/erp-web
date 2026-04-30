@@ -69,7 +69,7 @@ const ToolFooter = ({ messages, isConnected, onDismiss }: ToolFooterProps) => {
 
   return (
     <footer
-      className="glass border-t border-outline-variant/10"
+      className="glass mt-auto border-t border-outline-variant/10"
       style={{
         backgroundColor: "var(--color-bg-primary)",
         color: "var(--color-text-secondary)",

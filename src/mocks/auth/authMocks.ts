@@ -17,7 +17,7 @@ export const MOCK_AUTH_USERS: AuthUser[] = [
 ];
 
 export const MOCK_AUTH_CREDENTIALS: Record<string, string> = {
-  admin: "1234",
+  admin: "admin1234",
   [MOCK_AUTH_USERS[1].login]: "senha123",
 };
 

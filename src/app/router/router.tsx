@@ -6,18 +6,17 @@ function HomeRedirect() {
   const { isAuthenticated } = useAuth();
 
   if (isAuthenticated) {
-    return <Navigate to="/tools/app45" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
-  return <Navigate to="/tools/login" replace />;
+  return <Navigate to="/login" replace />;
 }
 
 function ProtectedToolsRoute() {
-  // const { isAuthenticated } = useAuth();
-  const isAuthenticated = true;
+  const { isAuthenticated } = useAuth();
 
   if (!isAuthenticated) {
-    return <Navigate to="/tools/login" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   return <ToolsPage />;
@@ -28,7 +27,9 @@ export function AppRouter() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomeRedirect />} />
-        <Route path="/tools/login" element={<ToolsPage />} />
+        <Route path="/login" element={<ToolsPage />} />
+        <Route path="/dashboard/:form" element={<ProtectedToolsRoute />} />
+        <Route path="/dashboard" element={<ProtectedToolsRoute />} />
         <Route path="/tools/:tool/:form" element={<ProtectedToolsRoute />} />
         <Route path="/tools/:tool" element={<ProtectedToolsRoute />} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -37,6 +37,26 @@ describe("MockAdapter", () => {
     expect(result).toEqual({ ok: true, params: { page: 1, limit: 10 } });
   });
 
+  it("uses GetAll for empty GET method even when empty route exists", async () => {
+    vi.useFakeTimers();
+
+    const adapter = new MockAdapter({
+      "api/EmpresaCad": {
+        GetAll: () => ({ ok: true }),
+        "": {
+          POST: () => ({ created: true }),
+        },
+      },
+    });
+
+    const promise = adapter.get<{ ok: boolean }>("api/EmpresaCad", "", { page: 1, limit: 10 });
+
+    vi.advanceTimersByTime(200);
+    const result = await promise;
+
+    expect(result).toEqual({ ok: true });
+  });
+
   it("returns undefined when handler does not exist", async () => {
     vi.useFakeTimers();
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);

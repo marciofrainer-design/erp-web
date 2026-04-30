@@ -12,10 +12,10 @@ export const moedaRegisterSchema = z.object({
       .trim()
       .min(1, "validation.dssimbolo.required")
       .max(3, "validation.dssimbolo.max")
-      .regex(/^[A-Za-z0-9\$_\-\s]+$/, "validation.dssimbolo.pattern"),
+      .regex(/^[A-Za-z0-9$_\-\s]+$/, "validation.dssimbolo.pattern"),
 		qtdecimais: z
 			.preprocess(
-				(val: any) => {
+				(val: unknown) => {
 					if (val === null || val === undefined || val === '') return null;
 					const parsed = Number(val);
 					return Number.isNaN(parsed) ? null : parsed;
@@ -56,7 +56,7 @@ export const moedaRegisterSchema = z.object({
 			.min(Math.min(...ISOMoedaValues), "validation.fliso.required")
 			.max(Math.max(...ISOMoedaValues), "validation.fliso.max")
 			.nullable()
-			.refine((val: any) => val !== null, "validation.fliso.required"),
+			.refine((val) => val !== null, "validation.fliso.required"),
   
 });
 

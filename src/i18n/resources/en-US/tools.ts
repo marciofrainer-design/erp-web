@@ -40,6 +40,43 @@ const enUSTools = {
       apartmentMap: "Apartment map",
     },
   },
+  appDashboard: {
+    badge: "Workspace",
+    title: "Tools Hub",
+    subtitle:
+      "This initial dashboard organizes key modules and speeds up access to operational services.",
+    selectCompanyHint: "Select a company to enable App 4.5 quick actions.",
+    metrics: {
+      available: "Available services",
+      planned: "Planned",
+      total: "Total services",
+    },
+    tools: {
+      title: "Tools",
+      description: {
+        app45: "Core records and daily operation.",
+        reservas: "Online reservation flow management.",
+        config: "Account preferences and settings.",
+        relatorios: "Operational reports and indicators.",
+        integracoes: "External service connections.",
+      },
+    },
+    quickAccess: {
+      title: "App 4.5 quick access",
+      open: "Open",
+      description: {
+        floor: "Manage floors and physical structure.",
+        uh: "Create and maintain housing units.",
+        coin: "Define currencies and monetary parameters.",
+      },
+    },
+  },
+  sidebar: {
+    quickNav: "Quick Navigation",
+    backToDashboard: "Back to Dashboard",
+    backToDashboardHint: "Return to the home view with one click.",
+    tools: "Tools",
+  },
   login: {
     title: "Welcome",
     subtitle:

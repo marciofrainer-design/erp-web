@@ -1,5 +1,5 @@
 import { EmpresaRepository } from "@/domain/empresa/EmpresaRepository";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { getAdapter } from "@/infra/factories/adapterFactory";
 import type { Empresa } from "@/domain/empresa/types";
 import SelectBase from "@/components/select/SelectBase";

@@ -12,7 +12,6 @@ import type { EntityBase, CrudMode } from "@/types";
 
 const CrudPage = <T extends EntityBase, TList extends EntityBase = T>({
   title,
-  pageDescription,
   tableColumns,
   register,
   tabs,

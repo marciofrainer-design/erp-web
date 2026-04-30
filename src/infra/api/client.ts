@@ -35,9 +35,9 @@ apiClient.interceptors.response.use(
 
       if (
         typeof window !== 'undefined' &&
-        window.location.pathname !== '/tools/login'
+        window.location.pathname !== '/login'
       ) {
-        window.location.assign('/tools/login');
+        window.location.assign('/login');
       }
     }
 

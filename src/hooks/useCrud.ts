@@ -3,8 +3,11 @@ import type { UseCrudOptions } from "@/components/crud/types";
 import { useConfirm, useNotify } from "@/hooks";
 import { getErrorMessage, normalizeSearchText } from "@/utils";
 import { useAppTranslation } from "@/i18n/useAppTranslation";
-import { CRUD_DEFAULT_LIMIT, CRUD_DEFAULT_PAGE } from "@/components/crud/consts";
-import type { CrudMode } from '@/types';
+import {
+  CRUD_DEFAULT_LIMIT,
+  CRUD_DEFAULT_PAGE,
+} from "@/components/crud/consts";
+import type { CrudMode } from "@/types";
 
 export function useCrud<T extends object, TList extends object = T>({
   createNewItem,
@@ -24,6 +27,7 @@ export function useCrud<T extends object, TList extends object = T>({
     () => createNewItem?.() ?? ({} as T),
   );
   const { repository } = dependencies || {};
+  const primaryKeyName = repository?.getPrimaryKeyName();
   const [data, setData] = useState<TList[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingDetail, setLoadingDetail] = useState(false);
@@ -44,7 +48,9 @@ export function useCrud<T extends object, TList extends object = T>({
         page: currentPage,
         limit,
         q,
-        ...(searchFields.length ? { searchFields: searchFields.join(',') } : {}),
+        ...(searchFields.length
+          ? { searchFields: searchFields.join(",") }
+          : {}),
       });
       console.log(result);
       setData(result.data);
@@ -58,7 +64,15 @@ export function useCrud<T extends object, TList extends object = T>({
     } finally {
       setLoading(false);
     }
-  }, [repository, notify, t, currentPage, pageCount, limit, searchTerm, searchFields]);
+  }, [
+    repository,
+    notify,
+    t,
+    currentPage,
+    limit,
+    searchTerm,
+    searchFields,
+  ]);
 
   useEffect(() => {
     fetchData();
@@ -73,13 +87,16 @@ export function useCrud<T extends object, TList extends object = T>({
     }
   }, [data.length, selectedIndex]);
 
-  const handleSearch = useCallback((params: { searchFields: string[] }) => {
-    setSearchTerm(searchValue);
-    console.log("searchFields", params.searchFields)
-    setSearchFields(params.searchFields);
-    setSelectedIndex(null);
-    setCurrentPage(CRUD_DEFAULT_PAGE);
-  }, [searchValue]);
+  const handleSearch = useCallback(
+    (params: { searchFields: string[] }) => {
+      setSearchTerm(searchValue);
+      console.log("searchFields", params.searchFields);
+      setSearchFields(params.searchFields);
+      setSelectedIndex(null);
+      setCurrentPage(CRUD_DEFAULT_PAGE);
+    },
+    [searchValue],
+  );
 
   const handleClearSearch = useCallback(() => {
     setSearchValue("");
@@ -102,11 +119,13 @@ export function useCrud<T extends object, TList extends object = T>({
       setSelectedIndex(index);
       const item = data[index];
       if (repository && repository.getPrimaryKeyName()) {
-        const id = item[repository.getPrimaryKeyName() as keyof TList] as number;
+        const id = item[
+          repository.getPrimaryKeyName() as keyof TList
+        ] as number;
         try {
           setLoadingDetail(true);
           const fullItem = await repository.getById(id);
-          setFormData(fullItem);
+          setFormData(fullItem ?? ({ ...item } as unknown as T));
         } catch {
           setFormData({ ...item } as unknown as T);
         } finally {
@@ -117,17 +136,17 @@ export function useCrud<T extends object, TList extends object = T>({
       }
       setMode("view");
     },
-    [data, repository, repository.getPrimaryKeyName()],
+    [data, repository],
   );
 
   const handleView = useCallback(async () => {
     if (!selectedItem) return;
-    if (repository && repository.getPrimaryKeyName()) {
-      const id = selectedItem[repository.getPrimaryKeyName() as keyof TList] as number;
+    if (repository && primaryKeyName) {
+      const id = selectedItem[primaryKeyName as keyof TList] as number;
       try {
         setLoadingDetail(true);
         const fullItem = await repository.getById(id);
-        setFormData(fullItem);
+        setFormData(fullItem ?? ({ ...selectedItem } as unknown as T));
       } catch {
         setFormData({ ...selectedItem } as unknown as T);
       } finally {
@@ -137,7 +156,7 @@ export function useCrud<T extends object, TList extends object = T>({
       setFormData({ ...selectedItem } as unknown as T);
     }
     setMode("view");
-  }, [selectedItem, repository, repository.getPrimaryKeyName()]);
+  }, [selectedItem, repository, primaryKeyName]);
 
   const handleNew = useCallback(() => {
     setSelectedIndex(null);
@@ -147,12 +166,12 @@ export function useCrud<T extends object, TList extends object = T>({
 
   const handleClone = useCallback(async () => {
     if (!selectedItem) return;
-    if (repository && repository.getPrimaryKeyName()) {
-      const id = selectedItem[repository.getPrimaryKeyName() as keyof TList] as number;
+    if (repository && primaryKeyName) {
+      const id = selectedItem[primaryKeyName as keyof TList] as number;
       try {
         setLoadingDetail(true);
         const fullItem = await repository.getById(id);
-        setFormData(fullItem);
+        setFormData(fullItem ?? ({ ...selectedItem } as unknown as T));
       } catch {
         setFormData({ ...selectedItem } as unknown as T);
       } finally {
@@ -162,15 +181,15 @@ export function useCrud<T extends object, TList extends object = T>({
       setFormData({ ...selectedItem } as unknown as T);
     }
     setMode("clone");
-  }, [selectedItem, repository, repository.getPrimaryKeyName()]);
+  }, [selectedItem, repository, primaryKeyName]);
 
   const handleDelete = useCallback(async () => {
     if (!selectedItem) return;
-    if (!repository || !repository.getPrimaryKeyName()) {
+    if (!repository || !primaryKeyName) {
       notify.error(t("notifications.invalidRepositoryConfig"));
       return;
     }
-    const valueToDelete = selectedItem[repository.getPrimaryKeyName() as keyof TList];
+    const valueToDelete = selectedItem[primaryKeyName as keyof TList];
     if (!valueToDelete) {
       notify.error(t("notifications.invalidPrimaryKey"), {
         description: t("notifications.missingPrimaryKeyValue"),
@@ -196,7 +215,15 @@ export function useCrud<T extends object, TList extends object = T>({
     } catch {
       notify.error(t("notifications.deleteError"));
     }
-  }, [selectedItem, repository, repository.getPrimaryKeyName(), notify, fetchData, confirm, t]);
+  }, [
+    selectedItem,
+    repository,
+    primaryKeyName,
+    notify,
+    fetchData,
+    confirm,
+    t,
+  ]);
 
   const handlePrint = useCallback(() => {
     notify.info(t("notifications.printReport"));
@@ -236,7 +263,11 @@ export function useCrud<T extends object, TList extends object = T>({
     if (!shouldSave) return;
     try {
       const isCreating = mode === "new" || mode === "clone";
-      if (mode === "view") await repository.update(formData, formData[repository.getPrimaryKeyName() as keyof T] as number);
+      if (mode === "view")
+        await repository.update(
+          formData,
+          formData[repository.getPrimaryKeyName() as keyof T] as number,
+        );
       if (isCreating) await repository.save(formData);
       await fetchData();
       notify.success(t("notifications.savingSuccess"));
@@ -274,7 +305,7 @@ export function useCrud<T extends object, TList extends object = T>({
   );
 
   const handlePageSizeChange = useCallback((nextLimit: number) => {
-    console.log("limit:", nextLimit)
+    console.log("limit:", nextLimit);
     setSelectedIndex(null);
     setLimit(nextLimit);
     setCurrentPage(CRUD_DEFAULT_PAGE);
@@ -319,3 +350,4 @@ export function useCrud<T extends object, TList extends object = T>({
     },
   };
 }
+

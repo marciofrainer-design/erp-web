@@ -41,6 +41,43 @@ const ptBRTools = {
       apartmentMap: "Mapa de apartamentos",
     },
   },
+  appDashboard: {
+    badge: "Espaço de trabalho",
+    title: "Central de Ferramentas",
+    subtitle:
+      "Este dashboard inicial organiza os principais módulos e acelera o acesso aos serviços da operação.",
+    selectCompanyHint: "Selecione uma empresa para habilitar os atalhos do App 4.5.",
+    metrics: {
+      available: "Serviços disponíveis",
+      planned: "Em planejamento",
+      total: "Total de serviços",
+    },
+    tools: {
+      title: "Ferramentas",
+      description: {
+        app45: "Cadastros e operação principal do sistema.",
+        reservas: "Gestão do fluxo de reservas online.",
+        config: "Preferências e ajustes da conta.",
+        relatorios: "Indicadores e relatórios operacionais.",
+        integracoes: "Conexões com serviços externos.",
+      },
+    },
+    quickAccess: {
+      title: "Acesso rápido do App 4.5",
+      open: "Abrir",
+      description: {
+        floor: "Gerencie andares e estrutura física.",
+        uh: "Cadastre e mantenha unidades habitacionais.",
+        coin: "Defina moedas e parâmetros monetários.",
+      },
+    },
+  },
+  sidebar: {
+    quickNav: "Navegação Rápida",
+    backToDashboard: "Voltar ao Dashboard",
+    backToDashboardHint: "Retorne para a visão inicial com um clique.",
+    tools: "Ferramentas",
+  },
   login: {
     title: "Bem-vindo",
     subtitle:

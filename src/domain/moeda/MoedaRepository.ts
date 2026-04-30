@@ -1,5 +1,5 @@
 import { RepositoryBase } from '@/infra/repository/repositoryBase';
-import { DataSnapAdapter } from '@infra/api/service';
+import type { ApiAdapter } from '@/infra/interface';
 import type { Moeda, Moeda_Emp } from './types';
 import { ControllerPrefix, ControllerSuffix } from '@/consts';
 import { getSelectedEmpresaId } from "@/context/empresa/empresaSelection";
@@ -12,7 +12,7 @@ export class MoedaRepository extends RepositoryBase<Moeda> {
 
   private empresaRepository: EmpresaRepository;
 
-  constructor(api: DataSnapAdapter, primaryKeyName: string) {
+  constructor(api: ApiAdapter, primaryKeyName: string) {
     super(api, `${ControllerPrefix}${typeName}${ControllerSuffix}`, primaryKeyName);
     this.empresaRepository = new EmpresaRepository(getAdapter());
   }

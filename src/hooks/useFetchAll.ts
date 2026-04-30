@@ -15,7 +15,7 @@ export function useFetchAll<T>(
     let cancelled = false;
     setLoading(true);
     repository
-      .getAll({ page: 1, pageCount: 1, limit: -1 })
+      .getAll({ page: 1, limit: 10 })
       .then((result) => {
         if (!cancelled) setData(result.data);
       })

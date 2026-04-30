@@ -35,7 +35,7 @@ export class RepositoryBase<
   }
 
   getById(id: number): Promise<TDetail> {
-    return this.api.get<TDetail>(this.controller, 'GetById', id);
+    return this.api.get<TDetail>(this.controller, 'GetById', { id });
   }
 
   save(data: TCreate): Promise<void> {

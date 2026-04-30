@@ -7,6 +7,7 @@ import { mockUhTipoRoutes } from "./uhTipo/uhTipoMocks";
 import { mockEdificacaoRoutes } from "./edificacao/edificacaoMocks";
 import { mockUHClassificacaoRoutes } from "./uhclassificacao/uhclassificacaoMocks";
 import { mockCaracteristicaRoutes } from "./caracteristica/caracteristicaMocks";
+import { mockMoedaRoutes } from "./moeda/moedaMocks";
 
 export const mockAdapter = new MockAdapter({
   TAuthController: {
@@ -40,6 +41,18 @@ export const mockAdapter = new MockAdapter({
     GetAll: (params) => mockCaracteristicaRoutes.GetAll(params),
     GetById: (params) => mockCaracteristicaRoutes.GetById(params),
   },
+  TMoedaController: {
+    GetAll: (params) => mockMoedaRoutes.GetAll(params),
+    GetById: (params) => mockMoedaRoutes.GetById(params),
+  },
+  "api/EmpresaCad": mockEmpresaRoutes,
+  "api/AndarCad": mockAndarRoutes,
+  "api/UhCad": mockUhRoutes,
+  "api/UhTipoCad": mockUhTipoRoutes,
+  "api/EdificacaoCad": mockEdificacaoRoutes,
+  "api/UhclassificacaoCad": mockUHClassificacaoRoutes,
+  "api/CaracteristicaCad": mockCaracteristicaRoutes,
+  "api/moedaCad": mockMoedaRoutes,
 });
 
 export { MockAdapter } from "./MockAdapter";
@@ -51,4 +64,5 @@ export { mockUhTipoRoutes } from "./uhTipo/uhTipoMocks";
 export { mockEdificacaoRoutes } from "./edificacao/edificacaoMocks";
 export { mockUHClassificacaoRoutes } from "./uhclassificacao/uhclassificacaoMocks";
 export { mockCaracteristicaRoutes } from "./caracteristica/caracteristicaMocks";
+export { mockMoedaRoutes } from "./moeda/moedaMocks";
 export { MOCK_AUTH_USERS, MOCK_AUTH_CREDENTIALS } from "./auth/authMocks";

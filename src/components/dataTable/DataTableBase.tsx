@@ -152,7 +152,7 @@ function exportPDF<T extends object>(
   const win = window.open("", "_blank");
   if (!win) return;
   win.document.write(
-    `<html><head><title>${reportTitle}</title><style>@media print{body{margin:0}}</style></head><body>${html}<script>window.onload=()=>{window.print()}<\/script></body></html>`
+    `<html><head><title>${reportTitle}</title><style>@media print{body{margin:0}}</style></head><body>${html}<script>window.onload=()=>{window.print()}</script></body></html>`
   );
   win.document.close();
 }
@@ -524,13 +524,13 @@ const DataTableBase = <T extends object>({
   }
 
   return (
-    <div className="flex flex-col rounded-xl border border-outline-variant/35 dark:border-outline-variant/25 overflow-hidden shadow-sm bg-surface-container-low">
+    <div className="flex flex-col rounded-xl border border-outline-variant/35 dark:border-outline-variant/25 overflow-hidden shadow-sm bg-surface-container-low h-min-[25vh] max-h-[58vh]">
 
       {/* ── Toolbar ─────────────────────────────────────────────────────────── */}
       <div className="flex flex-wrap items-center gap-2 px-4 py-3 border-b border-outline-variant/15 bg-surface-container-low/95">
 
         {/* Global search */}
-        <div className="relative flex-1 min-w-[200px]">
+        <div className="relative flex-1 min-w-50">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-on-surface-variant/55 pointer-events-none" />
           <Input
             value={searchFieldValue}
@@ -576,9 +576,11 @@ const DataTableBase = <T extends object>({
                   onCheckedChange={() =>
                     setSearchableCols((prev) => {
                       const n = new Set(prev);
-                      n.has(String(c.field))
-                        ? n.delete(String(c.field))
-                        : n.add(String(c.field));
+                      if (n.has(String(c.field))) {
+                        n.delete(String(c.field));
+                      } else {
+                        n.add(String(c.field));
+                      }
                       return n;
                     })
                   }
@@ -636,7 +638,7 @@ const DataTableBase = <T extends object>({
                 <ChevronDown className="h-3 w-3" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="min-w-[10rem]">
+            <DropdownMenuContent align="end" className="min-w-40">
               <DropdownMenuGroup>
                 <DropdownMenuLabel className="text-[10px] uppercase tracking-widest text-outline/60">
                   {t("export.menu")}

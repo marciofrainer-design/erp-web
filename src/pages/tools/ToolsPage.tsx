@@ -1,5 +1,5 @@
 import { useMemo, useState, useCallback, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { motion } from "motion/react";
 import { getToolComponent } from "./toolConfig";
 import type { FormOption, ToolKey } from "./types";
@@ -9,6 +9,8 @@ import ToolLogin from "./ToolLogin";
 import ToolFooter from "./ToolFooter";
 import ToolSearch from "./ToolSearch";
 import { ToolPlaceholder } from "./ToolPlaceholder";
+import { ToolDashboard } from "./ToolDashboard";
+import ToolSidebar from "./ToolSidebar";
 import SelectEmpresa from "@/components/domain/selectEmpresa/SelectEmpresa";
 import { useEmpresa } from "@/context/empresa/useEmpresa";
 import { useAuth } from "@/context/auth/useAuth";
@@ -37,12 +39,22 @@ function isValidFormOption(value?: string): value is FormOption {
 export function ToolsPage() {
   const { t } = useAppTranslation(["tools", "common"]);
   const navigate = useNavigate();
+  const location = useLocation();
   const { tool: routeTool, form: routeForm } = useParams<{
     tool?: string;
     form?: string;
   }>();
 
-  const selectedTool: ToolKey = isValidToolKey(routeTool) ? routeTool : "login";
+  const isDashboardRoute =
+    location.pathname === "/dashboard" ||
+    location.pathname.startsWith("/dashboard/");
+
+  const selectedTool: ToolKey = isDashboardRoute
+    ? "app45"
+    : isValidToolKey(routeTool)
+      ? routeTool
+      : "login";
+
   const selectedForm: FormOption | null = isValidFormOption(routeForm)
     ? routeForm
     : null;
@@ -50,24 +62,35 @@ export function ToolsPage() {
   const { setEmpresaId, empresaId } = useEmpresa();
   const { isLoading, login } = useAuth();
   const notify = useNotify();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { messages, isConnected, addMessage, dismiss } = useFooterMessages();
   const [crudMode, setCrudMode] = useState<CrudMode>("table");
 
   useEffect(() => {
+    if (isDashboardRoute) {
+      if (routeForm && !isValidFormOption(routeForm)) {
+        navigate("/dashboard", { replace: true });
+      }
+      return;
+    }
+
     if (!routeTool) {
       return;
     }
 
     if (!isValidToolKey(routeTool)) {
-      navigate("/tools/login", { replace: true });
+      navigate("/login", { replace: true });
+      return;
+    }
+
+    if (routeTool === "app45" && !routeForm) {
+      navigate("/dashboard", { replace: true });
       return;
     }
 
     if (routeTool === "app45" && routeForm && !isValidFormOption(routeForm)) {
-      navigate("/tools/app45", { replace: true });
+      navigate("/dashboard", { replace: true });
     }
-  }, [routeTool, routeForm, navigate]);
+  }, [isDashboardRoute, routeTool, routeForm, navigate]);
 
   useEffect(() => {
     setCrudMode("table");
@@ -90,10 +113,36 @@ export function ToolsPage() {
     };
   }, [selectedTool, crudMode]);
 
+  const handleSelectForm = useCallback(
+    (value: FormOption) => {
+      navigate(`/tools/app45/${value}`);
+    },
+    [navigate],
+  );
+
+  const handleToolSelect = useCallback(
+    (tool: ToolKey) => {
+      if (tool === "login") {
+        navigate("/login");
+      } else if (tool === "app45") {
+        navigate("/dashboard");
+      } else {
+        navigate(`/tools/${tool}`);
+      }
+    },
+    [navigate],
+  );
+
   const renderedComponent = useMemo(() => {
     if (selectedTool === "app45") {
       if (!selectedForm) {
-        return null
+        return (
+          <ToolDashboard
+            empresaId={empresaId}
+            onSelectTool={handleToolSelect}
+            onSelectForm={handleSelectForm}
+          />
+        );
       }
 
       if (!empresaId) {
@@ -107,35 +156,13 @@ export function ToolsPage() {
     }
 
     return getToolComponent({ tool: selectedTool, selectedForm: selectedForm ?? undefined, onCrudModeChange: setCrudMode });
-  }, [selectedTool, selectedForm, empresaId, t]);
-
-  const handleSelectForm = useCallback(
-    (value: FormOption) => {
-      navigate(`/tools/app45/${value}`);
-    },
-    [navigate],
-  );
-
-  const handleToolSelect = useCallback(
-    (tool: ToolKey) => {
-      if (tool === "login") {
-        navigate("/tools/login");
-      } else if (tool === "app45") {
-        navigate("/tools/app45");
-      } else {
-        navigate(`/tools/${tool}`);
-      }
-
-      setIsMenuOpen(false);
-    },
-    [navigate],
-  );
+  }, [selectedTool, selectedForm, empresaId, t, handleToolSelect, handleSelectForm]);
 
   const handleOnLoginClick = useCallback(
     async (loginValue: string, password: string) => {
       try {
         const user = await login(loginValue, password);
-        navigate("/tools/app45");
+        navigate("/dashboard");
         addMessage(
           "success",
           t("page.welcomeMessage", {
@@ -175,20 +202,21 @@ export function ToolsPage() {
     <motion.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      className="flex flex-col overflow-hidden w-full"
+      className={`flex w-full flex-col overflow-x-hidden ${
+        selectedTool === "login" ? "min-h-screen" : "h-screen overflow-hidden"
+      }`}
       style={{
         backgroundColor: "var(--color-bg-primary)",
         color: "var(--color-text-primary)",
       }}
     >
-      <div className="p-1 flex flex-col">
+      <div
+        className={`flex flex-1 flex-col p-1 ${
+          selectedTool === "login" ? "" : "min-h-0 overflow-hidden"
+        }`}
+      >
         <ToolHeader
           title={t("app.name", { ns: "common" })}
-          isMenuOpen={isMenuOpen}
-          selectedTool={selectedTool}
-          onSelectTool={handleToolSelect}
-          onCloseMenu={() => setIsMenuOpen(false)}
-          setIsMenuOpen={setIsMenuOpen}
           showTitle={selectedTool !== "login"}
         />
         {selectedTool !== "login" && (
@@ -218,11 +246,24 @@ export function ToolsPage() {
         )}
 
         <div
-          className="grid grid-cols-12 gap-4 mt-4"
-          style={{ minHeight: "78vh" }}
+          className={`mt-4 flex gap-4 ${
+            selectedTool === "login"
+              ? "min-h-[78vh]"
+              : "flex-1 min-h-0 overflow-hidden"
+          }`}
         >
+          {selectedTool !== "login" ? (
+            <ToolSidebar
+              selectedTool={selectedTool}
+              onSelectTool={handleToolSelect}
+              onGoDashboard={() => navigate("/dashboard")}
+            />
+          ) : null}
+
           <main
-            className="col-span-12 rounded-lg p-1 h-full min-h-[58vh] max-h-[88vh] "
+            className={`w-full rounded-lg p-1 overflow-hidden ${
+              selectedTool === "login" ? "min-h-[58vh]" : "h-full min-h-0"
+            }`}
             style={{
               backgroundColor: "var(--color-bg-secondary)",
             }}
@@ -230,7 +271,7 @@ export function ToolsPage() {
             {selectedTool === "login" ? (
               <ToolLogin isLoading={isLoading} onLoginClick={handleOnLoginClick} />
             ) : (
-              <div className="overflow-hidden p-2 h-full min-h-[58vh] rounded-md">
+              <div className="overflow-auto no-scrollbar p-2 h-full rounded-md pb-20 md:pb-2">
                 {renderedComponent}
               </div>
             )}

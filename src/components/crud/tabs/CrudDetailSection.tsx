@@ -15,7 +15,6 @@ function CrudDetailSection<T extends object, TList extends object = T>({
   createBlankItem,
   validate,
   register,
-  emptyMessage,
 }: CrudDetailSectionProps<T, TList>) {
   const { t } = useAppTranslation("crud");
 
@@ -27,8 +26,6 @@ function CrudDetailSection<T extends object, TList extends object = T>({
     formData,
     loading,
     data,
-    searchValue,
-    setSearchValue,
     searchTerm,
     limit,
     selectedItem,

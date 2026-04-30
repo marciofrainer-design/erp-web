@@ -1,7 +1,5 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DataTableBase } from "../dataTable/DataTableBase";
 import type { TableProps } from "../table/types";
-import { useAppTranslation } from "@/i18n/useAppTranslation";
 
 const CrudTable = <TList extends object>({
   title,

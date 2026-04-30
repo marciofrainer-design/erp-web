@@ -40,6 +40,43 @@ const esESTools = {
       apartmentMap: "Mapa de apartamentos",
     },
   },
+  appDashboard: {
+    badge: "Espacio de trabajo",
+    title: "Centro de Herramientas",
+    subtitle:
+      "Este dashboard inicial organiza los módulos principales y acelera el acceso a los servicios operativos.",
+    selectCompanyHint: "Selecciona una empresa para habilitar los accesos rápidos de App 4.5.",
+    metrics: {
+      available: "Servicios disponibles",
+      planned: "En planificación",
+      total: "Total de servicios",
+    },
+    tools: {
+      title: "Herramientas",
+      description: {
+        app45: "Registros principales y operación diaria.",
+        reservas: "Gestión del flujo de reservas en línea.",
+        config: "Preferencias y ajustes de la cuenta.",
+        relatorios: "Reportes e indicadores operativos.",
+        integracoes: "Conexiones con servicios externos.",
+      },
+    },
+    quickAccess: {
+      title: "Acceso rápido de App 4.5",
+      open: "Abrir",
+      description: {
+        floor: "Gestiona pisos y estructura física.",
+        uh: "Crea y mantiene unidades habitacionales.",
+        coin: "Define monedas y parámetros monetarios.",
+      },
+    },
+  },
+  sidebar: {
+    quickNav: "Navegación Rápida",
+    backToDashboard: "Volver al Dashboard",
+    backToDashboardHint: "Regresa a la vista inicial con un clic.",
+    tools: "Herramientas",
+  },
   login: {
     title: "Bienvenido",
     subtitle:

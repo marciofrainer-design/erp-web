@@ -76,8 +76,6 @@ export function toUhUpdate(uh: Uh): UhUpdate {
     iduhclassificacao,
     iduhtipo,
     caracteristicas,
-    conjugadas,
-    pessoaanotacao,
   } = uh;
 
   return {

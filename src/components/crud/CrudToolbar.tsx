@@ -1,7 +1,6 @@
 import { ButtonBase } from "../button/ButtonBase";
 import {
   CircleX,
-  Printer,
   Trash2,
   Copy,
   CirclePlus,
@@ -16,7 +15,6 @@ export function CrudToolbar({
   onNew,
   onClone,
   onDelete,
-  onPrint,
   onClose,
   onCancel,
   onSave,
